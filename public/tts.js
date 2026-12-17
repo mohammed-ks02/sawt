@@ -1,3 +1,5 @@
+import { stopSample } from './samples.js';
+
 const MAX_TOTAL = 400;
 const MAX_PART = 200; // Groq accepts 200 characters at a time; longer text is sent in parts and joined
 const T = {
@@ -11,7 +13,6 @@ const T = {
     network: 'Could not reach the voice service. Check your connection and try again.',
     other: 'The voice service did not answer properly. Try again in a moment.',
     offline: 'Recording is not connected yet. You can still play the voice samples.',
-    play: (v) => `Hear ${v}`, stop: (v) => `Stop ${v}`,
   },
   ar: {
     left: (n) => `الأحرف المتبقية: ${n}`, over: (n) => `الأحرف الزائدة عن الحد: ${n}`,
@@ -23,7 +24,6 @@ const T = {
     network: 'تعذّر الوصول إلى خدمة الصوت. تحقق من اتصالك وحاول مجددًا.',
     other: 'لم تستجب خدمة الصوت كما ينبغي. حاول مجددًا بعد قليل.',
     offline: 'التسجيل غير موصول بعد. يمكنك الاستماع إلى عينات الأصوات.',
-    play: (v) => `استمع إلى ${v}`, stop: (v) => `أوقف ${v}`,
   },
 }[document.documentElement.lang];
 
@@ -65,33 +65,6 @@ directions.addEventListener('click', (e) => {
   text.focus();
   updateCount();
 });
-
-// ---------- voice samples ----------
-const sample = new Audio();
-let sampleButton = null;
-function stopSample() {
-  sample.pause();
-  if (sampleButton) {
-    sampleButton.classList.remove('on');
-    sampleButton.setAttribute('aria-label', T.play(sampleButton.dataset.name));
-  }
-  sampleButton = null;
-}
-sample.addEventListener('ended', stopSample);
-for (const b of document.querySelectorAll('.hear')) {
-  b.setAttribute('aria-label', T.play(b.dataset.name));
-  b.addEventListener('click', () => {
-    const again = sampleButton === b;
-    stopSample();
-    if (again) return;
-    audio.pause();
-    sampleButton = b;
-    b.classList.add('on');
-    b.setAttribute('aria-label', T.stop(b.dataset.name));
-    sample.src = new URL(`samples/${b.dataset.voice}.mp3`, import.meta.url);
-    sample.play().catch((err) => { if (err.name !== 'AbortError' && sampleButton === b) stopSample(); });
-  });
-}
 
 // ---------- recording ----------
 /** Cut at sentence ends where possible, then at commas or spaces, so no part is over the limit. */
@@ -206,6 +179,18 @@ function mark() {
 }
 for (const ev of ['play', 'seeked', 'ended']) audio.addEventListener(ev, mark);
 audio.addEventListener('play', stopSample);
+
+document.addEventListener('sample', () => audio.pause());
+
+// A link such as /?voice=noura&text=... opens the page ready to record.
+const asked = new URLSearchParams(location.search);
+const askedVoice = [...document.querySelectorAll('.voice input')].find((i) => i.value === asked.get('voice'));
+if (askedVoice) {
+  askedVoice.checked = true;
+  form.elements.lang.value = askedVoice.name.slice(-2);
+  if (lang() !== document.documentElement.lang) text.value = ''; // the sample text is in the page's language
+}
+if (asked.get('text')) text.value = asked.get('text').slice(0, MAX_TOTAL);
 
 showLang();
 updateCount();
