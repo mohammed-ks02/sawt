@@ -216,7 +216,7 @@ function shell(r) {
     meta.noindex === true ? '<meta name="robots" content="noindex, follow">' : `<link rel="canonical" href="${esc(url)}">`,
     ...(alts.length > 1 ? alts.map((l) => `<link rel="alternate" hreflang="${l}" href="${esc(abs(inLang(l, r.path)))}">`) : []),
     alts.length > 1 && alts.includes(MAIN) && `<link rel="alternate" hreflang="x-default" href="${esc(abs(r.path))}">`,
-    process.env.GOOGLE_SITE_VERIFICATION && `<meta name="google-site-verification" content="${esc(process.env.GOOGLE_SITE_VERIFICATION)}">`,
+    (process.env.GOOGLE_SITE_VERIFICATION || cfg.googleSiteVerification) && `<meta name="google-site-verification" content="${esc(process.env.GOOGLE_SITE_VERIFICATION || cfg.googleSiteVerification)}">`,
     `<meta property="og:type" content="${r.kind === 'item' && isArticle(r.col.def) ? 'article' : 'website'}">`,
     `<meta property="og:site_name" content="${esc(name)}">`,
     `<meta property="og:title" content="${esc(meta.title)}">`,
