@@ -19,7 +19,7 @@
     "ar": "الأصوات: نموذج Orpheus من Canopy Labs ويعمل على <a href=\"https://groq.com/\">Groq</a>. «صوت» موقع مستقل."
   },
   "url": "",
-  "apiUrl": "",
+  "apiUrl": "https://sawt-api.mohamedkassi167.workers.dev",
   "organization": null,
   "collections": {}
 }
