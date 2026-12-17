@@ -164,6 +164,7 @@ function jsonld(r, url) {
   } else {
     g.push({ '@type': r.kind === 'list' ? 'CollectionPage' : 'WebPage', url, name: r.meta.title, inLanguage: lang, isPartOf: { '@id': site['@id'] } });
   }
+  if (r.path === '/') g.push({ '@type': 'WebApplication', '@id': `${url}#app`, url, name: t(cfg.name, lang), description: r.meta.description, applicationCategory: 'MultimediaApplication', operatingSystem: 'Any', browserRequirements: 'Requires JavaScript', isAccessibleForFree: true, inLanguage: lang, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } });
   if (r.path !== '/') {
     const crumbs = [[UI[lang].home, '/'], ...(r.kind === 'item' ? [[t(r.col.def.title, lang), `/${r.col.def.path}/`]] : []), [r.meta.title, r.path]];
     g.push({ '@type': 'BreadcrumbList', itemListElement: crumbs.map(([name, p], i) => ({ '@type': 'ListItem', position: i + 1, name, item: abs(inLang(lang, p)) })) });

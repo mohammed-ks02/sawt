@@ -13,7 +13,7 @@
   ],
   "color": "#5b1a3a",
   "icon": "",
-  "image": "",
+  "image": "/images/share.png",
   "footer": {
     "en": "Voices: Orpheus by Canopy Labs, running on <a href=\"https://groq.com/\">Groq</a>. Sawt is an independent site.",
     "ar": "الأصوات: نموذج Orpheus من Canopy Labs ويعمل على <a href=\"https://groq.com/\">Groq</a>. «صوت» موقع مستقل."
