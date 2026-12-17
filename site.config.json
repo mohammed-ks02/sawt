@@ -1,0 +1,25 @@
+{
+  "name": {
+    "en": "Sawt",
+    "ar": "صوت"
+  },
+  "tagline": {
+    "en": "Free text to speech in English and Arabic",
+    "ar": "تحويل النص إلى كلام مجانًا بالعربية والإنجليزية"
+  },
+  "languages": [
+    "en",
+    "ar"
+  ],
+  "color": "#5b1a3a",
+  "icon": "",
+  "image": "",
+  "footer": {
+    "en": "Voices: Orpheus by Canopy Labs, running on <a href=\"https://groq.com/\">Groq</a>. Sawt is an independent site.",
+    "ar": "الأصوات: نموذج Orpheus من Canopy Labs ويعمل على <a href=\"https://groq.com/\">Groq</a>. «صوت» موقع مستقل."
+  },
+  "url": "",
+  "apiUrl": "",
+  "organization": null,
+  "collections": {}
+}

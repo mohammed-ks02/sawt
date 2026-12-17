@@ -1,0 +1,67 @@
+---
+title: Text to speech
+seoTitle: Free text to speech in English and Arabic, no login | Sawt
+description: Type or paste text and hear it read aloud in English or Saudi Arabic. Twelve voices, free WAV download, and no account needed.
+nav: 0
+layout: full
+---
+<div class="wrap">
+<div class="intro"><h1>Write a line. Pick who reads it.</h1><p>Free text to speech in English and Saudi Arabic. No account.</p></div>
+
+<form id="studio" class="studio" data-api="%API_URL%" novalidate>
+<div class="script">
+<div class="script-top">
+<label for="text">Your text</label>
+<fieldset class="pick"><legend class="sr">Language</legend>
+<input type="radio" name="lang" id="lang-en" value="en" checked><label for="lang-en">English</label>
+<input type="radio" name="lang" id="lang-ar" value="ar"><label for="lang-ar">Arabic</label>
+</fieldset>
+</div>
+<textarea id="text" dir="auto" rows="7" placeholder="Write or paste your text here" aria-describedby="count">The lights go down, and the whole room holds its breath.</textarea>
+<p id="count" class="count"></p>
+<div id="directions" class="directions">
+<span>Add a direction</span>
+<div dir="ltr"><button type="button">[cheerful]</button><button type="button">[whisper]</button><button type="button">[excited]</button><button type="button">[dramatic]</button><button type="button">[warm]</button><button type="button">[sarcastic]</button><button type="button">[deadpan]</button></div>
+</div>
+<div class="go"><button id="record" class="record" type="submit">Read it aloud</button><p id="status" class="say" role="status"></p></div>
+</div>
+
+<div class="casting">
+<fieldset class="cast" data-lang="en">
+<legend>Voices</legend>
+<div class="voice"><input type="radio" name="voice-en" id="v-autumn" value="autumn" data-name="Autumn" checked><label for="v-autumn"><b>Autumn</b> <span>Female</span></label><button type="button" class="hear" data-voice="autumn" data-name="Autumn" aria-label="Autumn"></button></div>
+<div class="voice"><input type="radio" name="voice-en" id="v-diana" value="diana" data-name="Diana"><label for="v-diana"><b>Diana</b> <span>Female</span></label><button type="button" class="hear" data-voice="diana" data-name="Diana" aria-label="Diana"></button></div>
+<div class="voice"><input type="radio" name="voice-en" id="v-hannah" value="hannah" data-name="Hannah"><label for="v-hannah"><b>Hannah</b> <span>Female</span></label><button type="button" class="hear" data-voice="hannah" data-name="Hannah" aria-label="Hannah"></button></div>
+<div class="voice"><input type="radio" name="voice-en" id="v-austin" value="austin" data-name="Austin"><label for="v-austin"><b>Austin</b> <span>Male</span></label><button type="button" class="hear" data-voice="austin" data-name="Austin" aria-label="Austin"></button></div>
+<div class="voice"><input type="radio" name="voice-en" id="v-daniel" value="daniel" data-name="Daniel"><label for="v-daniel"><b>Daniel</b> <span>Male</span></label><button type="button" class="hear" data-voice="daniel" data-name="Daniel" aria-label="Daniel"></button></div>
+<div class="voice"><input type="radio" name="voice-en" id="v-troy" value="troy" data-name="Troy"><label for="v-troy"><b>Troy</b> <span>Male</span></label><button type="button" class="hear" data-voice="troy" data-name="Troy" aria-label="Troy"></button></div>
+</fieldset>
+<fieldset class="cast" data-lang="ar" hidden>
+<legend>Voices</legend>
+<div class="voice"><input type="radio" name="voice-ar" id="v-abdullah" value="abdullah" data-name="Abdullah" checked><label for="v-abdullah"><b>Abdullah</b> <span>Male</span></label><button type="button" class="hear" data-voice="abdullah" data-name="Abdullah" aria-label="Abdullah"></button></div>
+<div class="voice"><input type="radio" name="voice-ar" id="v-fahad" value="fahad" data-name="Fahad"><label for="v-fahad"><b>Fahad</b> <span>Male</span></label><button type="button" class="hear" data-voice="fahad" data-name="Fahad" aria-label="Fahad"></button></div>
+<div class="voice"><input type="radio" name="voice-ar" id="v-sultan" value="sultan" data-name="Sultan"><label for="v-sultan"><b>Sultan</b> <span>Male</span></label><button type="button" class="hear" data-voice="sultan" data-name="Sultan" aria-label="Sultan"></button></div>
+<div class="voice"><input type="radio" name="voice-ar" id="v-aisha" value="aisha" data-name="Aisha"><label for="v-aisha"><b>Aisha</b> <span>Female</span></label><button type="button" class="hear" data-voice="aisha" data-name="Aisha" aria-label="Aisha"></button></div>
+<div class="voice"><input type="radio" name="voice-ar" id="v-lulwa" value="lulwa" data-name="Lulwa"><label for="v-lulwa"><b>Lulwa</b> <span>Female</span></label><button type="button" class="hear" data-voice="lulwa" data-name="Lulwa" aria-label="Lulwa"></button></div>
+<div class="voice"><input type="radio" name="voice-ar" id="v-noura" value="noura" data-name="Noura"><label for="v-noura"><b>Noura</b> <span>Female</span></label><button type="button" class="hear" data-voice="noura" data-name="Noura" aria-label="Noura"></button></div>
+</fieldset>
+</div>
+</form>
+
+<section id="take" class="take" aria-label="Your recording" hidden>
+<p id="marked" class="marked"></p>
+<div class="player"><audio id="audio" controls></audio><a id="download" class="button" href="#take">Download WAV</a></div>
+</section>
+
+<section class="notes">
+<h2>Good to know</h2>
+<dl>
+<div><dt>How much can I record?</dt><dd>Up to 400 characters at a time. Everyone shares one free daily allowance of about 3,600 characters per language, so it can run out on a busy day. It refills gradually.</dd></div>
+<div><dt>What are directions?</dt><dd>Words in square brackets that tell an English voice how to speak, such as <code>[whisper]</code>. Put one just before the words it applies to. The Arabic voices do not support them.</dd></div>
+<div><dt>Which Arabic is it?</dt><dd>The Arabic voices speak in a Saudi dialect. If a word comes out wrong, adding its vowel marks may help.</dd></div>
+<div><dt>Where does my text go?</dt><dd>It is sent to Groq, which makes the audio. Sawt has no accounts and does not save your text or recordings, so download anything you want to keep. Please do not paste private information.</dd></div>
+<div><dt>Are these real people?</dt><dd>No. The voices are made by a computer. Say so when you publish a recording, and do not use one to pass as a real person.</dd></div>
+</dl>
+</section>
+</div>
+<script type="module" src="/tts.js?v=%VERSION%"></script>

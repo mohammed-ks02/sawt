@@ -1,0 +1,14 @@
+# The Groq key is NOT here. It is stored with: npx wrangler secret put GROQ_API_KEY
+name = "sawt-api"
+main = "index.js"
+compatibility_date = "2026-09-01"
+
+[vars]
+# Websites allowed to use this API, separated by commas.
+ALLOWED_ORIGINS = "https://mohammed-ks02.github.io"
+
+# Each visitor (IP address) may make 6 requests a minute.
+[[ratelimits]]
+name = "LIMITER"
+namespace_id = "1001"
+simple = { limit = 6, period = 60 }

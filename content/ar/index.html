@@ -1,0 +1,67 @@
+---
+title: تحويل النص إلى كلام
+seoTitle: تحويل النص إلى كلام مجانًا بالعربية دون تسجيل | صوت
+description: اكتب نصك أو الصقه واستمع إليه بصوت عربي سعودي أو إنجليزي. اثنا عشر صوتًا مع تنزيل مجاني بصيغة WAV ودون إنشاء حساب.
+nav: 0
+layout: full
+---
+<div class="wrap">
+<div class="intro"><h1>اكتب النص، واختر من يقرؤه.</h1><p>تحويل النص إلى كلام مجانًا، بالعربية السعودية والإنجليزية. دون حساب.</p></div>
+
+<form id="studio" class="studio" data-api="%API_URL%" novalidate>
+<div class="script">
+<div class="script-top">
+<label for="text">النص</label>
+<fieldset class="pick"><legend class="sr">اللغة</legend>
+<input type="radio" name="lang" id="lang-ar" value="ar" checked><label for="lang-ar">العربية</label>
+<input type="radio" name="lang" id="lang-en" value="en"><label for="lang-en">الإنجليزية</label>
+</fieldset>
+</div>
+<textarea id="text" dir="auto" rows="7" placeholder="اكتب نصك هنا أو الصقه" aria-describedby="count">خفتت الأضواء، وحبس الجميع أنفاسهم.</textarea>
+<p id="count" class="count"></p>
+<div id="directions" class="directions" hidden>
+<span>أضف توجيهًا للأداء</span>
+<div dir="ltr"><button type="button">[cheerful]</button><button type="button">[whisper]</button><button type="button">[excited]</button><button type="button">[dramatic]</button><button type="button">[warm]</button><button type="button">[sarcastic]</button><button type="button">[deadpan]</button></div>
+</div>
+<div class="go"><button id="record" class="record" type="submit">اقرأ النص</button><p id="status" class="say" role="status"></p></div>
+</div>
+
+<div class="casting">
+<fieldset class="cast" data-lang="ar">
+<legend>الأصوات</legend>
+<div class="voice"><input type="radio" name="voice-ar" id="v-abdullah" value="abdullah" data-name="عبدالله" checked><label for="v-abdullah"><b>عبدالله</b> <span>ذكر</span></label><button type="button" class="hear" data-voice="abdullah" data-name="عبدالله" aria-label="عبدالله"></button></div>
+<div class="voice"><input type="radio" name="voice-ar" id="v-fahad" value="fahad" data-name="فهد"><label for="v-fahad"><b>فهد</b> <span>ذكر</span></label><button type="button" class="hear" data-voice="fahad" data-name="فهد" aria-label="فهد"></button></div>
+<div class="voice"><input type="radio" name="voice-ar" id="v-sultan" value="sultan" data-name="سلطان"><label for="v-sultan"><b>سلطان</b> <span>ذكر</span></label><button type="button" class="hear" data-voice="sultan" data-name="سلطان" aria-label="سلطان"></button></div>
+<div class="voice"><input type="radio" name="voice-ar" id="v-aisha" value="aisha" data-name="عائشة"><label for="v-aisha"><b>عائشة</b> <span>أنثى</span></label><button type="button" class="hear" data-voice="aisha" data-name="عائشة" aria-label="عائشة"></button></div>
+<div class="voice"><input type="radio" name="voice-ar" id="v-lulwa" value="lulwa" data-name="لولوة"><label for="v-lulwa"><b>لولوة</b> <span>أنثى</span></label><button type="button" class="hear" data-voice="lulwa" data-name="لولوة" aria-label="لولوة"></button></div>
+<div class="voice"><input type="radio" name="voice-ar" id="v-noura" value="noura" data-name="نورة"><label for="v-noura"><b>نورة</b> <span>أنثى</span></label><button type="button" class="hear" data-voice="noura" data-name="نورة" aria-label="نورة"></button></div>
+</fieldset>
+<fieldset class="cast" data-lang="en" hidden>
+<legend>الأصوات</legend>
+<div class="voice"><input type="radio" name="voice-en" id="v-autumn" value="autumn" data-name="أوتم" checked><label for="v-autumn"><b>أوتم</b> <span>أنثى</span></label><button type="button" class="hear" data-voice="autumn" data-name="أوتم" aria-label="أوتم"></button></div>
+<div class="voice"><input type="radio" name="voice-en" id="v-diana" value="diana" data-name="ديانا"><label for="v-diana"><b>ديانا</b> <span>أنثى</span></label><button type="button" class="hear" data-voice="diana" data-name="ديانا" aria-label="ديانا"></button></div>
+<div class="voice"><input type="radio" name="voice-en" id="v-hannah" value="hannah" data-name="هانا"><label for="v-hannah"><b>هانا</b> <span>أنثى</span></label><button type="button" class="hear" data-voice="hannah" data-name="هانا" aria-label="هانا"></button></div>
+<div class="voice"><input type="radio" name="voice-en" id="v-austin" value="austin" data-name="أوستن"><label for="v-austin"><b>أوستن</b> <span>ذكر</span></label><button type="button" class="hear" data-voice="austin" data-name="أوستن" aria-label="أوستن"></button></div>
+<div class="voice"><input type="radio" name="voice-en" id="v-daniel" value="daniel" data-name="دانيال"><label for="v-daniel"><b>دانيال</b> <span>ذكر</span></label><button type="button" class="hear" data-voice="daniel" data-name="دانيال" aria-label="دانيال"></button></div>
+<div class="voice"><input type="radio" name="voice-en" id="v-troy" value="troy" data-name="تروي"><label for="v-troy"><b>تروي</b> <span>ذكر</span></label><button type="button" class="hear" data-voice="troy" data-name="تروي" aria-label="تروي"></button></div>
+</fieldset>
+</div>
+</form>
+
+<section id="take" class="take" aria-label="تسجيلك" hidden>
+<p id="marked" class="marked"></p>
+<div class="player"><audio id="audio" controls></audio><a id="download" class="button" href="#take">تنزيل WAV</a></div>
+</section>
+
+<section class="notes">
+<h2>معلومات مفيدة</h2>
+<dl>
+<div><dt>كم يمكنني أن أسجل؟</dt><dd>حتى 400 حرف في المرة الواحدة. يتشارك جميع الزوار حصة يومية مجانية تقارب 3600 حرف لكل لغة، وقد تنتهي في الأيام المزدحمة ثم تعود تدريجيًا.</dd></div>
+<div><dt>ما توجيهات الأداء؟</dt><dd>كلمات إنجليزية بين قوسين مربعين تخبر الصوت الإنجليزي كيف يتكلم، مثل <code dir="ltr">[whisper]</code> للهمس. ضعها قبل الكلمات المقصودة مباشرة. الأصوات العربية لا تدعمها.</dd></div>
+<div><dt>بأي لهجة تتحدث الأصوات العربية؟</dt><dd>باللهجة السعودية. إذا نُطقت كلمة بشكل خاطئ فقد يساعد تشكيلها.</dd></div>
+<div><dt>أين يذهب نصي؟</dt><dd>يُرسل إلى Groq التي تنتج الصوت. لا حسابات في «صوت»، ولا يحفظ الموقع نصوصك أو تسجيلاتك، فنزّل ما تريد الاحتفاظ به. نرجو ألا تلصق معلومات خاصة.</dd></div>
+<div><dt>هل هذه أصوات أشخاص حقيقيين؟</dt><dd>لا، كلها أصوات مولّدة بالحاسوب. اذكر ذلك عند نشر التسجيل، ولا تستخدمه لانتحال شخصية أحد.</dd></div>
+</dl>
+</section>
+</div>
+<script type="module" src="/tts.js?v=%VERSION%"></script>
